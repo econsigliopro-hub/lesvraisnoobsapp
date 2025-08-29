@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les Vrais Noobs</title>
+  <meta name="theme-color" content="#0b0d18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="sw-reg.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="theme-neon">
+  <div id="splash" class="splash">
+    <div class="nebula"></div>
+    <img src="logo.png" class="splash-logo" alt="logo" />
+    <div class="splash-title">Les Vrais Noobs</div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar glass">
+      <div class="brand">
+        <img src="logo.png" class="brand-logo" alt="logo" />
+        <div class="brand-text">
+          <h1>Les Vrais Noobs</h1>
+          <small>Party Game • FX+</small>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="themeSelect" aria-label="Thème">
+          <option value="neon" selected>Néon</option>
+          <option value="tropical">Tropical</option>
+          <option value="gold">Gold</option>
+        </select>
+        <button id="installBtn" class="ghost">Installer</button>
+        <button id="resetBtn" class="danger ghost">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>👥 Joueurs</h2>
+        <div class="row wrap gap">
+          <input id="playerName" type="text" placeholder="Prénom">
+          <input id="playerAvatar" type="text" placeholder="Emoji avatar (ex: 😎)">
+          <button id="addPlayerBtn">Ajouter</button>
+          <button id="autoTeamsBtn" class="ghost">Auto équipes A/B</button>
+        </div>
+        <div id="playersList" class="chips top12"></div>
+        <div id="teamsRow" class="teams hidden top12">
+          <div><h3>Équipe A</h3><div id="teamA" class="pillrow"></div></div>
+          <div><h3>Équipe B</h3><div id="teamB" class="pillrow"></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>🎮 Modes & Catégories</h2>
+        <div id="modes" class="row wrap gap">
+          <button data-mode="classic" class="active">Classique</button>
+          <button data-mode="duo">Duo ❤️</button>
+          <button data-mode="team">Équipe 🥂</button>
+        </div>
+        <div id="cats" class="row wrap gap top12">
+          <button data-cat="Soft" class="active soft">Soft</button>
+          <button data-cat="Hot" class="hot">Hot</button>
+          <button data-cat="Ultra" class="ultra">Ultra Spicy</button>
+          <button data-cat="Custom" class="ghost">Custom</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="now" id="nowPlaying">Ajoute des joueurs pour commencer 👇</div>
+        <div class="card-flip" id="cardFlip">
+          <div class="card face front"><span>Prêt ?</span></div>
+          <div class="card face back">
+            <div id="cardText">👉 Choisis une catégorie</div>
+            <div id="cardMeta" class="meta"></div>
+          </div>
+        </div>
+        <div class="row center gap">
+          <button id="drawBtn">🎴 Piocher</button>
+          <button id="doneBtn" class="good">✅ Fait</button>
+          <button id="refuseBtn" class="danger">🚫 Refuser</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>➕ Cartes Custom</h2>
+        <div class="row wrap gap">
+          <input id="customText" type="text" placeholder="Ta carte perso (question ou action)">
+          <button id="addCustomBtn">Ajouter</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>🎲 Mini-jeux</h2>
+        <div class="row wrap gap">
+          <button id="minigamesBtn">Ouvrir</button>
+          <div class="row gap">
+            <label>Shot toutes</label>
+            <input id="shotEvery" type="number" value="3" min="1" style="width:64px">
+            <label>min</label>
+            <button id="shotStart">Start</button>
+            <button id="shotStop" class="ghost">Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>🏆 Scoreboard</h2>
+        <div id="scoreBoard" class="grid"></div>
+        <div class="row center top12">
+          <button id="endGameBtn" class="ghost">Terminer la partie</button>
+        </div>
+      </section>
+    </main>
+
+    <canvas id="fx"></canvas>
+
+    <dialog id="dlgMinigames" class="dialog">
+      <div class="dialog-body">
+        <div class="dialog-header">
+          <h3>Mini-jeux</h3>
+          <button id="closeMinigames" class="ghost">Fermer</button>
+        </div>
+        <div class="grid g2 top12">
+          <div class="box">
+            <h4>🍾 Spin the Bottle</h4>
+            <div class="spin-area">
+              <div id="bottle" class="bottle"></div>
+            </div>
+            <button id="spinBottle">Tourner</button>
+            <div id="bottleResult" class="meta"></div>
+          </div>
+          <div class="box">
+            <h4>✊✋✌️ Pierre-Feuille-Ciseaux</h4>
+            <div class="row center gap">
+              <button class="rps-btn" data-rps="rock">✊</button>
+              <button class="rps-btn" data-rps="paper">✋</button>
+              <button class="rps-btn" data-rps="scissors">✌️</button>
+            </div>
+            <div id="rpsResult" class="meta"></div>
+          </div>
+          <div class="box">
+            <h4>🎶 Gage musical</h4>
+            <p class="meta">Appuie et chante une note (les autres jugent)</p>
+            <button id="musicGage">La-la-la 🎤</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="dlgStats" class="dialog">
+      <div class="dialog-body">
+        <div class="dialog-header">
+          <h3>Fin de partie</h3>
+          <button id="closeStats" class="ghost">Fermer</button>
+        </div>
+        <div id="statsBody" class="stack"></div>
+      </div>
+    </dialog>
+
+    <div id="toast"></div>
+  </div>
+</body>
+</html>
